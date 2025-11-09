@@ -1,0 +1,24 @@
+import math 
+w10=float(input("Enter the input weight of first neuron(w10):")) 
+b10=float(input("Enter the base (bais) of first neuron(b10):")) 
+w20=float(input("Enter the input weight of second neuron(w20):")) 
+b20=float(input("Enter the base (bais) of second neuron(b20):")) 
+c=float(input("Enter  the learning coefficifent(c): ")) 
+p=float(input("Enter the input value(b):")) 
+t=float(input("Enter the target output(t):")) 
+a0=-1 
+n1=w10*p+b10 
+a1=math.tanh(n1) 
+n2=w20*a1+b20 
+a2=math.tanh(n2) 
+e=t-a2 
+s2=-2*(1-a2**2)*e 
+s1=(1-a1**2)*w20*s2 
+w21=w20-(c*s2*a1) 
+w11=w10-(c*s1*a0) 
+b21=b20-(c*s2) 
+b11=b10-(c*s1) 
+print("\nThe updated weight of first neuron(w11):",w11) 
+print("\nThe updated weight of second neuron(w21):",w21) 
+print("\nThe updated bias of first neuron(b11):",b11) 
+print("\nThe updated bias of second neuron(b21):",b21)
